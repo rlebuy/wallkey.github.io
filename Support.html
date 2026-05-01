@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soporte — WallKey</title>
+  <meta name="description" content="Centro de soporte de WallKey. Contáctanos por correo electrónico para resolver tus dudas." />
+  <style>
+    :root {
+      --bg: #0f0b1a;
+      --primary: #6750A4;
+      --primary-dark: #4F3B86;
+      --primary-light: #EADDFF;
+      --accent: #FFD166;
+      --text: #1c1b1f;
+      --text-soft: #4a4458;
+      --border: #e3dff2;
+      --surface: #ffffff;
+      --surface-alt: #f7f4ff;
+      --shadow: 0 10px 30px rgba(20, 10, 60, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--surface-alt);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    header.top {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 56px 0 64px;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 32px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 700; font-size: 1.15rem;
+    }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #fff);
+      display: grid; place-items: center;
+      color: var(--primary-dark); font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-weight: 500; font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0;
+    }
+
+    main { padding: 56px 0 80px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+    }
+    .card p { margin: 0 0 14px; color: var(--text-soft); }
+    .card p:last-child { margin-bottom: 0; }
+
+    .contact-box {
+      background: var(--primary-light);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 8px;
+    }
+    .contact-box .label {
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .contact-box .email {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--primary-dark); text-decoration: none; transform: translateY(-1px); }
+
+    ul.checklist {
+      padding-left: 0;
+      list-style: none;
+      margin: 0;
+    }
+    ul.checklist li {
+      padding: 10px 0 10px 32px;
+      position: relative;
+      color: var(--text-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    ul.checklist li:last-child { border-bottom: 0; }
+    ul.checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0; top: 10px;
+      width: 22px; height: 22px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: 50%;
+      display: grid; place-items: center;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .info-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .info-item .k {
+      font-size: 0.8rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .info-item .v {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--bg);
+      color: rgba(255,255,255,0.75);
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a { color: rgba(255,255,255,0.9); }
+    footer .footer-links {
+      margin-top: 8px;
+      display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 26px; }
+      .nav-links { display: none; }
+      .contact-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="wallkey.html" style="color:#fff;">
+          <span class="logo">W</span>
+          WallKey
+        </a>
+        <div class="nav-links">
+          <a href="wallkey.html">Inicio</a>
+          <a href="PrivacyPolicy.html">Privacidad</a>
+        </div>
+      </nav>
+      <h1>Soporte WallKey</h1>
+      <p class="subtitle">
+        Estamos aquí para ayudarte. Si tienes consultas, problemas técnicos o
+        comentarios sobre la aplicación, contáctanos por correo electrónico.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="card">
+        <h2>Contáctanos</h2>
+        <p>
+          Para más información, dudas, reportes de errores o solicitudes
+          relacionadas con la aplicación <strong>WallKey</strong>, escríbenos a
+          nuestro correo de soporte. Te responderemos lo antes posible en
+          horario hábil.
+        </p>
+
+        <div class="contact-box">
+          <div>
+            <div class="label">Correo de soporte</div>
+            <div class="email">wallkey@dyleger.com</div>
+          </div>
+          <a class="btn" href="mailto:wallkey@dyleger.com?subject=Soporte%20WallKey">
+            Enviar correo
+          </a>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="k">Tiempo de respuesta</div>
+            <div class="v">Hasta 48 horas hábiles</div>
+          </div>
+          <div class="info-item">
+            <div class="k">Idioma</div>
+            <div class="v">Español</div>
+          </div>
+          <div class="info-item">
+            <div class="k">Cobertura</div>
+            <div class="v">Chile</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>¿Sobre qué te podemos ayudar?</h2>
+        <ul class="checklist">
+          <li>Problemas para verificar tu correo electrónico al registrarte.</li>
+          <li>Errores al enviar el formulario de captación (vendedor o comprador).</li>
+          <li>Dudas sobre los datos solicitados y el uso que les damos.</li>
+          <li>Solicitudes de eliminación o actualización de tu información.</li>
+          <li>Consultas sobre privacidad y manejo de datos personales.</li>
+          <li>Sugerencias o ideas para mejorar la aplicación.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Antes de escribirnos</h2>
+        <p>
+          Para que podamos ayudarte más rápido, en tu correo incluye, si es posible:
+        </p>
+        <ul class="checklist">
+          <li>Una breve descripción del problema o consulta.</li>
+          <li>Modelo de tu dispositivo y versión del sistema (Android / iOS).</li>
+          <li>Versión de la aplicación, si la conoces.</li>
+          <li>Capturas de pantalla del error, cuando aplique.</li>
+          <li>Tu correo electrónico de contacto para responderte.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Información de la empresa</h2>
+        <p>
+          WallKey es una solución desarrollada por <strong>Dyleger</strong>
+          orientada a la captación electrónica de leads inmobiliarios en Chile.
+        </p>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="k">Empresa</div>
+            <div class="v">Dyleger</div>
+          </div>
+          <div class="info-item">
+            <div class="k">Producto</div>
+            <div class="v">WallKey</div>
+          </div>
+          <div class="info-item">
+            <div class="k">Contacto</div>
+            <div class="v"><a href="mailto:wallkey@dyleger.com">wallkey@dyleger.com</a></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> WallKey · Desarrollado por Dyleger.</div>
+      <div class="footer-links">
+        <a href="wallkey.html">Inicio</a>
+        <a href="PrivacyPolicy.html">Privacidad</a>
+        <a href="mailto:wallkey@dyleger.com">wallkey@dyleger.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

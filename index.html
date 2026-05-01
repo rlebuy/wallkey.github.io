@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WallKey — Captación inteligente de leads inmobiliarios</title>
+  <meta name="description" content="WallKey conecta la oferta y demanda inmobiliaria con leads estructurados de alta calidad." />
+  <style>
+    :root {
+      --bg: #0f0b1a;
+      --bg-soft: #1a1430;
+      --surface: #ffffff;
+      --primary: #6750A4;
+      --primary-dark: #4F3B86;
+      --primary-light: #EADDFF;
+      --text: #1c1b1f;
+      --text-soft: #4a4458;
+      --text-invert: #ffffff;
+      --border: #e3dff2;
+      --accent: #FFD166;
+      --shadow: 0 10px 30px rgba(20, 10, 60, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--primary-dark) 100%);
+      color: var(--text-invert);
+      padding: 80px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 40%),
+                  radial-gradient(circle at 80% 60%, rgba(255,209,102,0.08), transparent 40%);
+      pointer-events: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 56px;
+      position: relative;
+      z-index: 2;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+    .brand .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #fff);
+      display: grid;
+      place-items: center;
+      color: var(--primary-dark);
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 640px;
+      margin: 0 0 32px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #1c1b1f;
+      box-shadow: 0 8px 24px rgba(255, 209, 102, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.16); text-decoration: none; }
+
+    section { padding: 72px 0; }
+    section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.3px;
+    }
+    section .lede {
+      color: var(--text-soft);
+      max-width: 720px;
+      margin: 0 0 40px;
+      font-size: 1.05rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .feature {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .feature .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+    .feature h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .feature p { margin: 0; color: var(--text-soft); font-size: 0.97rem; }
+
+    .alt {
+      background: #f7f4ff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      text-align: center;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 18px;
+    }
+    .stat .num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -1px;
+    }
+    .stat .label {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .quote {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      color: var(--text);
+      font-style: italic;
+    }
+    .quote .author {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      font-style: normal;
+      letter-spacing: 0.4px;
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .legal-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .legal-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .legal-card h3 { margin: 0; font-size: 1.2rem; }
+    .legal-card p { margin: 0; color: var(--text-soft); }
+    .legal-card a {
+      align-self: flex-start;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .legal-card a:hover { background: var(--primary-dark); text-decoration: none; }
+
+    footer {
+      background: var(--bg);
+      color: rgba(255,255,255,0.75);
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a { color: rgba(255,255,255,0.85); }
+    footer .footer-links {
+      margin-top: 8px;
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      header.hero { padding: 60px 0 72px; }
+      .nav-links { display: none; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">
+          <span class="logo">W</span>
+          WallKey
+        </div>
+        <div class="nav-links">
+          <a href="#features">Funcionalidades</a>
+          <a href="#legal">Legal</a>
+          <a href="Support.html">Soporte</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <span class="hero-eyebrow">Captación electrónica de leads inmobiliarios</span>
+        <h1>Conecta la demanda real con la oferta correcta.</h1>
+        <p>
+          WallKey es una plataforma que estructura, valida y entrega leads inmobiliarios
+          de alta calidad para corredoras, propietarios y compradores. Transformamos la
+          intención del cliente en información útil para cerrar negocios.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#legal">Ver políticas</a>
+          <a class="btn btn-ghost" href="Support.html">Contactar soporte</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2>¿Qué hace WallKey?</h2>
+      <p class="lede">
+        Una experiencia simple para el usuario, datos estructurados y verificados para el negocio.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="icon">1</div>
+          <h3>Captación dual</h3>
+          <p>Flujos diferenciados para quienes <strong>venden o arriendan</strong> y para quienes <strong>buscan hogar</strong>.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">2</div>
+          <h3>Datos estructurados</h3>
+          <p>Comuna, tipología, dormitorios, baños, montos en UF o pesos: información lista para hacer matching.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">3</div>
+          <h3>Verificación de e-mail</h3>
+          <p>Cada lead se valida con un código enviado por correo, evitando datos falsos o duplicados.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">4</div>
+          <h3>IA opcional</h3>
+          <p>Análisis de plusvalía y comparativa de comunas usando Google Gemini para enriquecer la decisión del cliente.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">5</div>
+          <h3>Backend liviano</h3>
+          <p>Integración con Google Sheets vía Apps Script y notificaciones SMTP a destinatarios internos.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">6</div>
+          <h3>Privacidad ante todo</h3>
+          <p>Recolectamos solo lo necesario, lo protegemos y lo usamos exclusivamente para el matching inmobiliario.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="stats">
+        <div class="stat">
+          <div class="num">8.5/10</div>
+          <div class="label">Calidad del producto</div>
+        </div>
+        <div class="stat">
+          <div class="num">Alto</div>
+          <div class="label">Potencial de mercado</div>
+        </div>
+        <div class="stat">
+          <div class="num">100%</div>
+          <div class="label">Leads verificados por e-mail</div>
+        </div>
+        <div class="stat">
+          <div class="num">24/7</div>
+          <div class="label">Captación activa</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <p class="quote">
+        “El que controla el contacto, controla el negocio.”
+        <span class="author">— Filosofía WallKey</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="legal" class="alt">
+    <div class="container">
+      <h2>Información legal y soporte</h2>
+      <p class="lede">
+        Aquí puedes consultar cómo cuidamos tus datos y cómo contactarnos si necesitas ayuda con la aplicación.
+      </p>
+
+      <div class="legal-grid">
+        <div class="legal-card">
+          <div>
+            <h3>Soporte</h3>
+            <p>¿Tienes dudas, problemas técnicos o sugerencias? Te ayudamos por correo electrónico.</p>
+          </div>
+          <a href="Support.html">Ir a soporte →</a>
+        </div>
+
+        <div class="legal-card">
+          <div>
+            <h3>Política de Privacidad</h3>
+            <p>Conoce qué datos recolectamos, cómo los usamos y cómo los protegemos en cumplimiento con Google Play.</p>
+          </div>
+          <a href="PrivacyPolicy.html">Ver política de privacidad →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> WallKey · Desarrollado por Dyleger.</div>
+      <div class="footer-links">
+        <a href="Support.html">Soporte</a>
+        <a href="PrivacyPolicy.html">Privacidad</a>
+        <a href="mailto:wallkey@dyleger.com">wallkey@dyleger.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

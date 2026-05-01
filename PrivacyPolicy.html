@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — WallKey</title>
+  <meta name="description" content="Política de privacidad de WallKey: qué datos recolectamos, cómo los usamos y cómo los protegemos." />
+  <style>
+    :root {
+      --bg: #0f0b1a;
+      --primary: #6750A4;
+      --primary-dark: #4F3B86;
+      --primary-light: #EADDFF;
+      --accent: #FFD166;
+      --text: #1c1b1f;
+      --text-soft: #4a4458;
+      --border: #e3dff2;
+      --surface: #ffffff;
+      --surface-alt: #f7f4ff;
+      --shadow: 0 10px 30px rgba(20, 10, 60, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--surface-alt);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    header.top {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 56px 0 64px;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 32px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 700; font-size: 1.15rem;
+      color: #fff;
+    }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #fff);
+      display: grid; place-items: center;
+      color: var(--primary-dark); font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-weight: 500; font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0;
+    }
+    .meta {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    main { padding: 56px 0 80px; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .toc h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+    }
+    .toc ol {
+      margin: 0; padding-left: 22px;
+      columns: 2;
+      column-gap: 30px;
+      color: var(--text-soft);
+    }
+    .toc ol li { margin-bottom: 6px; break-inside: avoid; }
+    .toc a { color: var(--text); }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      scroll-margin-top: 24px;
+    }
+    .section h3 {
+      margin: 22px 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .section p, .section li { color: var(--text-soft); }
+    .section p { margin: 0 0 12px; }
+    .section ul { padding-left: 22px; margin: 0 0 14px; }
+    .section ul li { margin-bottom: 6px; }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 10px;
+      color: var(--text);
+      margin: 12px 0;
+    }
+    .callout strong { color: var(--primary-dark); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 4px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    td { color: var(--text-soft); }
+
+    .contact-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+    }
+    .contact-cta h3 { margin: 0; font-size: 1.2rem; }
+    .contact-cta p { margin: 4px 0 0; color: rgba(255,255,255,0.85); }
+    .contact-cta a {
+      background: var(--accent);
+      color: #1c1b1f;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .contact-cta a:hover { text-decoration: none; transform: translateY(-1px); }
+
+    footer {
+      background: var(--bg);
+      color: rgba(255,255,255,0.75);
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a { color: rgba(255,255,255,0.9); }
+    footer .footer-links {
+      margin-top: 8px;
+      display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .toc ol { columns: 1; }
+      .section { padding: 24px; }
+      .nav-links { display: none; }
+      .contact-cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="wallkey.html">
+          <span class="logo">W</span>
+          WallKey
+        </a>
+        <div class="nav-links">
+          <a href="wallkey.html">Inicio</a>
+          <a href="Support.html">Soporte</a>
+        </div>
+      </nav>
+      <h1>Política de Privacidad</h1>
+      <p class="subtitle">
+        En WallKey nos tomamos en serio la protección de tu información. Aquí
+        explicamos qué datos recolectamos, con qué finalidad los usamos y cómo
+        los cuidamos.
+      </p>
+      <div class="meta">Última actualización: 1 de mayo de 2026</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="toc" aria-label="Índice">
+        <h3>Contenidos</h3>
+        <ol>
+          <li><a href="#intro">Introducción</a></li>
+          <li><a href="#responsable">Responsable del tratamiento</a></li>
+          <li><a href="#datos">Datos que recolectamos</a></li>
+          <li><a href="#usos">Cómo usamos tu información</a></li>
+          <li><a href="#legal">Base legal del tratamiento</a></li>
+          <li><a href="#terceros">Terceros y procesadores</a></li>
+          <li><a href="#almacenamiento">Almacenamiento y retención</a></li>
+          <li><a href="#seguridad">Seguridad de la información</a></li>
+          <li><a href="#derechos">Tus derechos</a></li>
+          <li><a href="#menores">Menores de edad</a></li>
+          <li><a href="#permisos">Permisos del dispositivo</a></li>
+          <li><a href="#ia">Inteligencia artificial</a></li>
+          <li><a href="#cambios">Cambios a esta política</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ol>
+      </nav>
+
+      <section id="intro" class="section">
+        <h2>1. Introducción</h2>
+        <p>
+          <strong>WallKey</strong> es una aplicación móvil desarrollada por
+          <strong>Dyleger</strong> dedicada a la <em>captación electrónica</em>
+          de datos de personas interesadas en <strong>vender, arrendar o
+          comprar propiedades inmobiliarias</strong>, principalmente en Chile.
+        </p>
+        <p>
+          La información ingresada por nuestros usuarios se valida en pantalla,
+          se registra en una hoja de cálculo gestionada por nosotros y se
+          notifica por correo electrónico al equipo interno con el único
+          propósito de generar contactos comerciales de calidad para la gestión
+          inmobiliaria.
+        </p>
+        <div class="callout">
+          <strong>WallKey cuidará la información otorgada por el usuario</strong>
+          y se compromete a tratarla con la mayor confidencialidad,
+          utilizándola únicamente para los fines descritos en esta política.
+        </div>
+      </section>
+
+      <section id="responsable" class="section">
+        <h2>2. Responsable del tratamiento</h2>
+        <p>
+          El responsable del tratamiento de los datos personales recolectados a
+          través de la aplicación WallKey es:
+        </p>
+        <ul>
+          <li><strong>Empresa:</strong> Dyleger</li>
+          <li><strong>Producto:</strong> WallKey</li>
+          <li><strong>Correo de contacto:</strong> <a href="mailto:wallkey@dyleger.com">wallkey@dyleger.com</a></li>
+        </ul>
+      </section>
+
+      <section id="datos" class="section">
+        <h2>3. Datos que recolectamos</h2>
+        <p>
+          WallKey recolecta únicamente los datos que el propio usuario ingresa
+          de manera <strong>voluntaria</strong> a través de los formularios de
+          captación. No recolectamos datos en segundo plano, no rastreamos
+          ubicación, ni accedemos a tus contactos, fotos, calendario o archivos.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Datos</th>
+              <th>Finalidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Identificación</td>
+              <td>Nombre y apellido</td>
+              <td>Personalizar la atención del lead.</td>
+            </tr>
+            <tr>
+              <td>Contacto</td>
+              <td>Correo electrónico principal y secundario, número de teléfono con prefijo</td>
+              <td>Comunicarnos contigo y validar tu identidad mediante código.</td>
+            </tr>
+            <tr>
+              <td>Operación</td>
+              <td>Tipo de operación (vender, arrendar, comprar), tipo de propiedad, estado nuevo o usado</td>
+              <td>Clasificar la intención y derivar al flujo correcto.</td>
+            </tr>
+            <tr>
+              <td>Propiedad</td>
+              <td>Comuna, dirección, n° de departamento, pisos del edificio, departamentos por piso, orientación, condominio, gastos comunes, bodega, rol de avalúo, dormitorios, baños, estacionamientos y superficie</td>
+              <td>Estructurar la oferta o demanda inmobiliaria para hacer matching.</td>
+            </tr>
+            <tr>
+              <td>Económica</td>
+              <td>Monto de compra (en UF) o monto de arriendo (en pesos) aproximado</td>
+              <td>Filtrar propiedades acordes al presupuesto declarado.</td>
+            </tr>
+            <tr>
+              <td>Preferencias</td>
+              <td>Comunas de interés, orientaciones deseadas, comentarios libres</td>
+              <td>Refinar las recomendaciones y el matching.</td>
+            </tr>
+            <tr>
+              <td>Verificación</td>
+              <td>Código de un solo uso enviado al correo</td>
+              <td>Confirmar que el correo declarado es válido y pertenece al usuario.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          No solicitamos contraseñas, datos bancarios, números de identificación
+          oficial (RUT, DNI, etc.) ni información sensible regulada por la ley.
+        </p>
+      </section>
+
+      <section id="usos" class="section">
+        <h2>4. Cómo usamos tu información</h2>
+        <p>Utilizamos tus datos exclusivamente para:</p>
+        <ul>
+          <li>Registrar tu intención de venta, arriendo o compra como un lead estructurado.</li>
+          <li>Verificar tu correo electrónico mediante un código de un solo uso.</li>
+          <li>Notificar al equipo comercial interno para que pueda contactarte respecto a tu solicitud.</li>
+          <li>Enviarte un correo de confirmación de la captación realizada.</li>
+          <li>Realizar matching entre oferta y demanda inmobiliaria.</li>
+          <li>Mejorar la calidad del servicio y prevenir abusos o registros falsos.</li>
+        </ul>
+        <p>
+          <strong>No vendemos</strong> tu información a terceros, ni la usamos
+          para publicidad de productos no relacionados con la gestión
+          inmobiliaria que motivó tu registro.
+        </p>
+      </section>
+
+      <section id="legal" class="section">
+        <h2>5. Base legal del tratamiento</h2>
+        <p>
+          El tratamiento de tus datos se basa principalmente en tu
+          <strong>consentimiento expreso</strong> al ingresarlos voluntariamente
+          en los formularios de la aplicación, así como en nuestro
+          <strong>interés legítimo</strong> de gestionar el contacto comercial
+          que tú mismo solicitaste al usar la aplicación.
+        </p>
+      </section>
+
+      <section id="terceros" class="section">
+        <h2>6. Terceros y procesadores</h2>
+        <p>
+          Para operar el servicio utilizamos proveedores tecnológicos de
+          confianza que actúan como encargados del tratamiento:
+        </p>
+        <ul>
+          <li>
+            <strong>Google (Google Workspace / Apps Script / Google Sheets):</strong>
+            almacenamos los leads recibidos en una hoja de cálculo de nuestra
+            propiedad, accesible mediante un endpoint protegido por una clave de
+            API privada.
+          </li>
+          <li>
+            <strong>Proveedor de correo SMTP:</strong> usado para el envío de
+            correos de verificación, confirmación al cliente y notificación
+            interna al equipo comercial.
+          </li>
+          <li>
+            <strong>Google Generative Language API (Gemini):</strong>
+            <em>únicamente cuando la funcionalidad de análisis de comunas con
+            IA está activada</em>, enviamos las comunas seleccionadas (sin
+            datos personales) para obtener un análisis de plusvalía y
+            comparativa.
+          </li>
+        </ul>
+        <p>
+          Estos proveedores procesan la información en función de nuestras
+          instrucciones y bajo sus propias políticas de privacidad y seguridad.
+        </p>
+      </section>
+
+      <section id="almacenamiento" class="section">
+        <h2>7. Almacenamiento y retención</h2>
+        <p>
+          Los datos se almacenan en infraestructura administrada por nosotros y
+          por los proveedores indicados en la sección anterior. Mantenemos la
+          información durante el tiempo necesario para gestionar tu solicitud
+          y cumplir con obligaciones administrativas, contables o legales.
+        </p>
+        <p>
+          Si deseas que tus datos sean eliminados antes de ese plazo, puedes
+          solicitarlo en cualquier momento escribiendo a
+          <a href="mailto:wallkey@dyleger.com">wallkey@dyleger.com</a>.
+        </p>
+      </section>
+
+      <section id="seguridad" class="section">
+        <h2>8. Seguridad de la información</h2>
+        <p>
+          Aplicamos medidas técnicas y organizativas razonables para proteger
+          tus datos contra accesos no autorizados, pérdida, alteración o
+          divulgación, entre ellas:
+        </p>
+        <ul>
+          <li>Comunicaciones cifradas mediante <strong>HTTPS / TLS</strong>.</li>
+          <li>Conexión a servidores de correo mediante <strong>SSL / STARTTLS</strong>.</li>
+          <li>Acceso restringido al backend mediante <strong>clave de API privada</strong>.</li>
+          <li>Validación del correo electrónico mediante un <strong>código de un solo uso</strong>.</li>
+          <li>Acceso limitado a la información solo al personal autorizado del equipo comercial.</li>
+        </ul>
+        <p>
+          A pesar de estos esfuerzos, ningún sistema es 100% inviolable. Te
+          pedimos que también cuides tus credenciales y no compartas códigos de
+          verificación con terceros.
+        </p>
+      </section>
+
+      <section id="derechos" class="section">
+        <h2>9. Tus derechos</h2>
+        <p>
+          De acuerdo con la legislación vigente, tienes derecho a:
+        </p>
+        <ul>
+          <li><strong>Acceder</strong> a los datos personales que tenemos sobre ti.</li>
+          <li><strong>Rectificar</strong> datos incorrectos o desactualizados.</li>
+          <li><strong>Solicitar la eliminación</strong> de tus datos personales.</li>
+          <li><strong>Oponerte</strong> o limitar ciertos tratamientos.</li>
+          <li><strong>Retirar el consentimiento</strong> entregado en cualquier momento.</li>
+        </ul>
+        <p>
+          Para ejercer cualquiera de estos derechos, escríbenos a
+          <a href="mailto:wallkey@dyleger.com">wallkey@dyleger.com</a> indicando
+          tu solicitud y el correo con el que te registraste. Daremos respuesta
+          en un plazo razonable.
+        </p>
+      </section>
+
+      <section id="menores" class="section">
+        <h2>10. Menores de edad</h2>
+        <p>
+          WallKey está orientada a personas <strong>mayores de edad</strong> con
+          interés real de participar en operaciones inmobiliarias. No
+          recolectamos de manera consciente datos de menores de edad. Si crees
+          que un menor ha entregado información a través de la aplicación,
+          contáctanos para proceder a su eliminación.
+        </p>
+      </section>
+
+      <section id="permisos" class="section">
+        <h2>11. Permisos del dispositivo</h2>
+        <p>
+          La aplicación funciona principalmente con conexión a internet y los
+          datos que tú ingresas en pantalla. <strong>No accedemos</strong> a:
+        </p>
+        <ul>
+          <li>Ubicación GPS.</li>
+          <li>Cámara, micrófono o galería de fotos.</li>
+          <li>Lista de contactos, calendario o llamadas.</li>
+          <li>Archivos del dispositivo o almacenamiento externo.</li>
+          <li>Identificadores publicitarios para perfilado de terceros.</li>
+        </ul>
+        <p>
+          Si en futuras versiones se incorporan permisos adicionales, esta
+          política será actualizada y se solicitará tu consentimiento cuando
+          corresponda.
+        </p>
+      </section>
+
+      <section id="ia" class="section">
+        <h2>12. Inteligencia artificial (opcional)</h2>
+        <p>
+          En algunas configuraciones, WallKey ofrece un análisis de
+          <em>plusvalía y comparativa de comunas</em> mediante inteligencia
+          artificial (Google Gemini). Cuando esta funcionalidad está activa:
+        </p>
+        <ul>
+          <li>Solo se envían las <strong>comunas seleccionadas</strong> y el contexto necesario para la consulta.</li>
+          <li><strong>No se envían</strong> datos de identificación, contacto ni información personal del usuario.</li>
+          <li>El resultado se muestra de manera informativa, sin reemplazar asesoría profesional.</li>
+        </ul>
+      </section>
+
+      <section id="cambios" class="section">
+        <h2>13. Cambios a esta política</h2>
+        <p>
+          Podemos actualizar esta política para reflejar mejoras en el servicio,
+          cambios legales o nuevos requerimientos de las plataformas
+          (incluyendo Google Play). La fecha de la última actualización
+          aparece al inicio del documento. Recomendamos revisar esta página
+          periódicamente.
+        </p>
+      </section>
+
+      <section id="contacto" class="section">
+        <h2>14. Contacto</h2>
+        <p>
+          Si tienes dudas, comentarios o solicitudes relacionadas con esta
+          política o con el manejo de tus datos personales, escríbenos a:
+        </p>
+        <div class="contact-cta">
+          <div>
+            <h3>wallkey@dyleger.com</h3>
+            <p>Te responderemos en horario hábil.</p>
+          </div>
+          <a href="mailto:wallkey@dyleger.com?subject=Privacidad%20WallKey">Escribirnos</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> WallKey · Desarrollado por Dyleger.</div>
+      <div class="footer-links">
+        <a href="wallkey.html">Inicio</a>
+        <a href="Support.html">Soporte</a>
+        <a href="mailto:wallkey@dyleger.com">wallkey@dyleger.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
